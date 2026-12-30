@@ -1,5 +1,5 @@
-/* SCMusic - 播放器（GStreamer playbin / playbin3） */
-#include "scmusic.h"
+/* DBMusic - 播放器（GStreamer playbin / playbin3） */
+#include "dbmusic.h"
 
 #include <gst/gst.h>
 #include <string.h>
@@ -152,10 +152,10 @@ sc_player_init(ScPlayer *p, GError **err)
     if (p->playbin)
         return TRUE;
 
-    el = gst_element_factory_make("playbin", "scmusic-playbin");
+    el = gst_element_factory_make("playbin", "dbmusic-playbin");
     if (!el) {
         sc_log("playbin 不可用，尝试 playbin3");
-        el = gst_element_factory_make("playbin3", "scmusic-playbin3");
+        el = gst_element_factory_make("playbin3", "dbmusic-playbin3");
     }
     if (!el) {
         g_set_error(err, G_FILE_ERROR, G_FILE_ERROR_FAILED,

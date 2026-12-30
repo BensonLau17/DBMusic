@@ -1,4 +1,4 @@
-/* 测试辅助：给 MP3 写入标签并嵌入封面（用于验证 SCMusic 的内嵌标签/封面读取） */
+/* 测试辅助：给 MP3 写入标签并嵌入封面（用于验证 DBMusic 的内嵌标签/封面读取） */
 #include <cstdio>
 #include <cstdlib>
 
@@ -23,8 +23,8 @@ int main(int argc, char **argv)
 
     TagLib::ID3v2::Tag *tag = f.ID3v2Tag(true);
     tag->setTitle(TagLib::String("测试标题 Test Title", TagLib::String::UTF8));
-    tag->setArtist(TagLib::String("ScienceLinux", TagLib::String::UTF8));
-    tag->setAlbum(TagLib::String("SC 演示专辑", TagLib::String::UTF8));
+    tag->setArtist(TagLib::String("DarkBlueLinux", TagLib::String::UTF8));
+    tag->setAlbum(TagLib::String("DB 演示专辑", TagLib::String::UTF8));
     tag->setGenre(TagLib::String("Test", TagLib::String::UTF8));
     tag->setTrack(3);
     tag->setYear(2026);

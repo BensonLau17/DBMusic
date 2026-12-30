@@ -1,4 +1,4 @@
-/* SCMusic - GTK3 界面 */
+/* DBMusic - GTK3 界面 */
 #include "app.h"
 
 #include <glib/gi18n.h>
@@ -400,7 +400,7 @@ menu_toggle_repeat(GtkCheckMenuItem *item, gpointer data)
     sc_config_save(a->config);
 }
 
-/* 关于对话框：与 SCFileManager、PaperViewer 的「关于」内容保持一致。 */
+/* 关于对话框：与 DBFileManager、PaperViewer 的「关于」内容保持一致。 */
 static void
 menu_about(GtkWidget *w, gpointer data)
 {
@@ -409,7 +409,7 @@ menu_about(GtkWidget *w, gpointer data)
     const char *authors[] = { "刘皓宇 <bensonliu@hnu.edu.cn>", NULL };
 
     dlg = gtk_about_dialog_new();
-    gtk_about_dialog_set_program_name(GTK_ABOUT_DIALOG(dlg), "SCMusic");
+    gtk_about_dialog_set_program_name(GTK_ABOUT_DIALOG(dlg), "DBMusic");
     gtk_about_dialog_set_version(GTK_ABOUT_DIALOG(dlg), SCM_VERSION);
     gtk_about_dialog_set_comments(
         GTK_ABOUT_DIALOG(dlg),
@@ -418,9 +418,9 @@ menu_about(GtkWidget *w, gpointer data)
     gtk_about_dialog_set_authors(GTK_ABOUT_DIALOG(dlg), authors);
     gtk_about_dialog_set_license_type(GTK_ABOUT_DIALOG(dlg), GTK_LICENSE_MIT_X11);
     gtk_about_dialog_set_website(
-        GTK_ABOUT_DIALOG(dlg), "https://github.com/BensonLau17/SCMusicPlayer");
+        GTK_ABOUT_DIALOG(dlg), "https://github.com/BensonLau17/DBMusic");
     gtk_about_dialog_set_website_label(GTK_ABOUT_DIALOG(dlg), _("项目主页"));
-    gtk_about_dialog_set_logo_icon_name(GTK_ABOUT_DIALOG(dlg), "scmusic");
+    gtk_about_dialog_set_logo_icon_name(GTK_ABOUT_DIALOG(dlg), "dbmusic");
     if (a && a->window)
         gtk_window_set_transient_for(GTK_WINDOW(dlg), GTK_WINDOW(a->window));
     gtk_window_set_modal(GTK_WINDOW(dlg), TRUE);
@@ -509,7 +509,7 @@ build_menubar(ScApp *a, GtkWidget *box)
     gtk_menu_item_set_submenu(GTK_MENU_ITEM(i3), m_lib);
     gtk_menu_shell_append(GTK_MENU_SHELL(bar), i3);
 
-    add_menu_item(m_help, _("_关于 SCMusic"), G_CALLBACK(menu_about), a);
+    add_menu_item(m_help, _("_关于 DBMusic"), G_CALLBACK(menu_about), a);
     GtkWidget *i4 = gtk_menu_item_new_with_mnemonic(_("_帮助"));
     gtk_menu_item_set_submenu(GTK_MENU_ITEM(i4), m_help);
     gtk_menu_shell_append(GTK_MENU_SHELL(bar), i4);
@@ -663,11 +663,11 @@ sc_ui_build(ScApp *a)
     GtkWidget *vbox;
 
     a->window = gtk_application_window_new(GTK_APPLICATION(a->app));
-    gtk_window_set_title(GTK_WINDOW(a->window), "SCMusic");
+    gtk_window_set_title(GTK_WINDOW(a->window), "DBMusic");
     gtk_window_set_default_size(GTK_WINDOW(a->window),
                                 a->config ? a->config->win_width : 900,
                                 a->config ? a->config->win_height : 620);
-    gtk_window_set_icon_name(GTK_WINDOW(a->window), "scmusic");
+    gtk_window_set_icon_name(GTK_WINDOW(a->window), "dbmusic");
 
     vbox = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
     gtk_container_add(GTK_CONTAINER(a->window), vbox);

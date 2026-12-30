@@ -1,6 +1,6 @@
-# SCMusic
+# DBMusic
 
-ScienceLinux 的音频播放器。基于 GTK3 与 GStreamer 编写。
+DarkBlueLinux 的音频播放器。基于 GTK3 与 GStreamer 编写。
 
 ## 技术栈
 
@@ -31,12 +31,12 @@ sudo make install
 ./build-deb.sh
 ```
 
-产出 `scmusic_1.0.0_amd64.deb`。
+产出 `dbmusic_1.0.0_amd64.deb`。
 
 ## 命令行
 
 ```
-scmusic [选项] [文件...]
+dbmusic [选项] [文件...]
 
   --play / --pause / --play-pause / --stop
   --next / --previous

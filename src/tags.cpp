@@ -1,4 +1,4 @@
-/* SCMusic - 标签与封面读取（TagLib C++ 实现，对外暴露 C 接口）
+/* DBMusic - 标签与封面读取（TagLib C++ 实现，对外暴露 C 接口）
  *
  * 读内嵌标签：标题 / 艺术家 / 专辑 / 流派 / 曲目号 / 年份 / 时长 / 封面
  * 支持格式：MPEG(MP3) / FLAC / Ogg(Vorbis,Opus,Speex,OggFLAC) / MP4(M4A) / ASF(WMA)
@@ -25,7 +25,7 @@
 #include <taglib/asftag.h>
 #include <taglib/asfpicture.h>
 
-#include "scmusic.h"
+#include "dbmusic.h"
 
 /* ------------------------------------------------------------ 辅助函数 -- */
 static char *

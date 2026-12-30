@@ -1,5 +1,5 @@
-/* SCMusic - 桌面通知（libnotify，桌面会话为 xfce4-notifyd） */
-#include "scmusic.h"
+/* DBMusic - 桌面通知（libnotify，桌面会话为 xfce4-notifyd） */
+#include "dbmusic.h"
 
 #include <libnotify/notify.h>
 
@@ -11,7 +11,7 @@ sc_notify_init(void)
 {
     if (notify_ready)
         return;
-    if (!notify_init("SCMusic")) {
+    if (!notify_init("DBMusic")) {
         sc_log("libnotify 初始化失败，通知将被禁用");
         return;
     }
@@ -43,10 +43,10 @@ sc_notify_track(ScTrack *t)
     album  = sc_track_display_album(t);
     body   = g_strdup_printf("%s — %s", artist, album);
 
-    n = notify_notification_new(title, body, "scmusic");
+    n = notify_notification_new(title, body, "dbmusic");
     notify_notification_set_urgency(n, NOTIFY_URGENCY_LOW);
     notify_notification_set_hint(n, "desktop-entry",
-                                g_variant_new_string("scmusic"));
+                                g_variant_new_string("dbmusic"));
     if (t->cover && g_file_test(t->cover, G_FILE_TEST_IS_REGULAR))
         notify_notification_set_hint(n, "image-path",
                                      g_variant_new_string(t->cover));
@@ -70,7 +70,7 @@ sc_notify_message(const char *title, const char *body)
 
     if (!notify_ready)
         return;
-    n = notify_notification_new(title ? title : "SCMusic", body ? body : "", "scmusic");
+    n = notify_notification_new(title ? title : "DBMusic", body ? body : "", "dbmusic");
     notify_notification_set_urgency(n, NOTIFY_URGENCY_NORMAL);
     show_note(n);
     g_object_unref(n);

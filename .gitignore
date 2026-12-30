@@ -1,6 +1,6 @@
 # 构建产物
 *.o
-scmusic
+dbmusic
 build/
 *.deb
 *.tar.gz

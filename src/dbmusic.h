@@ -1,10 +1,10 @@
-/* SCMusic - ScienceLinux 音频播放器
+/* DBMusic - DarkBlueLinux 音频播放器
  *
  * 技术栈：GTK3 + GLib/GIO / GStreamer playbin / TagLib / SQLite /
  *         libnotify / GApplication + D-Bus / MPRIS2
  */
-#ifndef SCMUSIC_H
-#define SCMUSIC_H
+#ifndef DBMUSIC_H
+#define DBMUSIC_H
 
 #include <glib.h>
 #include <glib-object.h>
@@ -13,10 +13,10 @@
 G_BEGIN_DECLS
 
 #define SCM_VERSION      "1.0.0"
-#define SCM_APP_ID       "org.sciencelinux.SCMusic"
-#define SCM_MPRIS_NAME   "org.mpris.MediaPlayer2.scmusic"
+#define SCM_APP_ID       "org.darkbluelinux.DBMusic"
+#define SCM_MPRIS_NAME   "org.mpris.MediaPlayer2.dbmusic"
 #define SCM_MPRIS_PATH   "/org/mpris/MediaPlayer2"
-#define SCM_DESKTOP_FILE "scmusic.desktop"
+#define SCM_DESKTOP_FILE "dbmusic.desktop"
 
 /* ------------------------------------------------------------------ 日志 -- */
 void     sc_log_init(gboolean debug);
@@ -185,4 +185,4 @@ void      sc_config_free(ScConfig *c);
 
 G_END_DECLS
 
-#endif /* SCMUSIC_H */
+#endif /* DBMUSIC_H */

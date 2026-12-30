@@ -19,9 +19,9 @@ OBJS = $(SRCS:.c=.o) $(CPPS:.cpp=.o)
 PREFIX  ?= /usr
 DESTDIR ?=
 
-all: scmusic
+all: dbmusic
 
-scmusic: $(OBJS)
+dbmusic: $(OBJS)
 	$(CXX) -o $@ $(OBJS) $(LDLIBS)
 
 src/%.o: src/%.c
@@ -31,16 +31,16 @@ src/%.o: src/%.cpp
 	$(CXX) $(CXXFLAGS) -c -o $@ $<
 
 clean:
-	rm -f $(OBJS) scmusic
+	rm -f $(OBJS) dbmusic
 
-install: scmusic
+install: dbmusic
 	install -d $(DESTDIR)$(PREFIX)/bin
-	install -m 0755 scmusic $(DESTDIR)$(PREFIX)/bin/scmusic
+	install -m 0755 dbmusic $(DESTDIR)$(PREFIX)/bin/dbmusic
 	install -d $(DESTDIR)$(PREFIX)/share/applications
-	install -m 0644 data/scmusic.desktop $(DESTDIR)$(PREFIX)/share/applications/scmusic.desktop
+	install -m 0644 data/dbmusic.desktop $(DESTDIR)$(PREFIX)/share/applications/dbmusic.desktop
 	install -d $(DESTDIR)$(PREFIX)/share/icons/hicolor/scalable/apps
-	install -m 0644 data/scmusic.svg $(DESTDIR)$(PREFIX)/share/icons/hicolor/scalable/apps/scmusic.svg
-	install -d $(DESTDIR)$(PREFIX)/share/scmusic
-	install -m 0644 data/scmusic.svg $(DESTDIR)$(PREFIX)/share/scmusic/scmusic.svg
+	install -m 0644 data/dbmusic.svg $(DESTDIR)$(PREFIX)/share/icons/hicolor/scalable/apps/dbmusic.svg
+	install -d $(DESTDIR)$(PREFIX)/share/dbmusic
+	install -m 0644 data/dbmusic.svg $(DESTDIR)$(PREFIX)/share/dbmusic/dbmusic.svg
 
 .PHONY: all clean install

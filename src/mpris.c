@@ -1,13 +1,13 @@
-/* SCMusic - MPRIS2 over D-Bus
+/* DBMusic - MPRIS2 over D-Bus
  *
  * 这是媒体控制的主路径：XFCE 媒体键、面板插件、锁屏媒体控制都通过它驱动播放器。
  *
- *   总线名  org.mpris.MediaPlayer2.scmusic
+ *   总线名  org.mpris.MediaPlayer2.dbmusic
  *   对象路径 /org/mpris/MediaPlayer2
  *   接口    org.mpris.MediaPlayer2
  *           org.mpris.MediaPlayer2.Player
  */
-#include "scmusic.h"
+#include "dbmusic.h"
 
 #include <gio/gio.h>
 #include <string.h>
@@ -185,9 +185,9 @@ root_get_property(GDBusConnection *conn, const char *sender, const char *path,
     if (g_strcmp0(prop, "HasTrackList") == 0)
         return g_variant_new_boolean(FALSE);
     if (g_strcmp0(prop, "Identity") == 0)
-        return g_variant_new_string("SCMusic");
+        return g_variant_new_string("DBMusic");
     if (g_strcmp0(prop, "DesktopEntry") == 0)
-        return g_variant_new_string("scmusic");
+        return g_variant_new_string("dbmusic");
     if (g_strcmp0(prop, "SupportedUriSchemes") == 0) {
         const char *schemes[] = { "file", NULL };
         return g_variant_new_strv(schemes, -1);
@@ -445,7 +445,7 @@ sc_mpris_set_metadata(ScMpris *m, ScTrack *t)
 
     m->has_track = TRUE;
     m->track_counter++;
-    trackid = g_strdup_printf("/org/mpris/MediaPlayer2/scmusic/track/%u", m->track_counter);
+    trackid = g_strdup_printf("/org/mpris/MediaPlayer2/dbmusic/track/%u", m->track_counter);
 
     title = sc_track_display_title(t);
     artist = sc_track_display_artist(t);

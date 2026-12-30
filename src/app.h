@@ -1,8 +1,8 @@
-/* SCMusic - 应用状态与内部接口（main.c 与 ui.c 共用） */
-#ifndef SCMUSIC_APP_H
-#define SCMUSIC_APP_H
+/* DBMusic - 应用状态与内部接口（main.c 与 ui.c 共用） */
+#ifndef DBMUSIC_APP_H
+#define DBMUSIC_APP_H
 
-#include "scmusic.h"
+#include "dbmusic.h"
 #include <gtk/gtk.h>
 
 typedef struct {
@@ -75,4 +75,4 @@ void sc_app_export_playlist(ScApp *a, const char *file);
 void sc_app_open_uri(ScApp *a, const char *uri);
 void sc_app_quit(ScApp *a);
 
-#endif /* SCMUSIC_APP_H */
+#endif /* DBMUSIC_APP_H */

@@ -1,4 +1,4 @@
-/* SCMusic - 程序入口：GApplication（单实例 + D-Bus）、命令行接口、动作实现 */
+/* DBMusic - 程序入口：GApplication（单实例 + D-Bus）、命令行接口、动作实现 */
 #include "app.h"
 
 #include <glib/gi18n.h>
@@ -171,7 +171,7 @@ on_err(ScPlayer *p, const char *msg, gpointer data)
     ScApp *a = data;
     sc_log("播放错误: %s", msg ? msg : "?");
     sc_ui_set_status(a, msg ? msg : _("播放出错"));
-    sc_notify_message(_("SCMusic 播放出错"), msg);
+    sc_notify_message(_("DBMusic 播放出错"), msg);
 }
 
 static void
@@ -618,7 +618,7 @@ on_startup(GApplication *app, gpointer data)
     GError *err = NULL;
 
     sc_log_init(o_debug);
-    sc_log("SCMusic %s 启动", SCM_VERSION);
+    sc_log("DBMusic %s 启动", SCM_VERSION);
 
     a = g_new0(ScApp, 1);
     a->app = app;
@@ -697,10 +697,10 @@ on_command_line(GApplication *app, GApplicationCommandLine *cl, gpointer data)
     gboolean control_only = FALSE;
     gboolean need_window = TRUE;
 
-    ctx = g_option_context_new(_("[文件…] - ScienceLinux 音频播放器"));
+    ctx = g_option_context_new(_("[文件…] - DarkBlueLinux 音频播放器"));
     g_option_context_add_main_entries(ctx, entries, NULL);
     g_option_context_set_summary(ctx,
-        _("示例：scmusic --play-pause   scmusic --next   scmusic ~/Music/a.flac"));
+        _("示例：dbmusic --play-pause   dbmusic --next   dbmusic ~/Music/a.flac"));
     reset_options();
     if (!g_option_context_parse(ctx, &argc, &argv, &err)) {
         g_application_command_line_print(cl, "%s\n", err ? err->message : _("参数错误"));
@@ -712,7 +712,7 @@ on_command_line(GApplication *app, GApplicationCommandLine *cl, gpointer data)
     g_option_context_free(ctx);
 
     if (o_version) {
-        g_application_command_line_print(cl, "SCMusic %s\n", SCM_VERSION);
+        g_application_command_line_print(cl, "DBMusic %s\n", SCM_VERSION);
         g_application_command_line_set_exit_status(cl, 0);
         return 0;
     }
@@ -795,22 +795,22 @@ main(int argc, char **argv)
     int status;
 
     setlocale(LC_ALL, "");
-    g_set_prgname("scmusic");
-    bindtextdomain("scmusic", "/usr/share/locale");
-    textdomain("scmusic");
+    g_set_prgname("dbmusic");
+    bindtextdomain("dbmusic", "/usr/share/locale");
+    textdomain("dbmusic");
 
     /* --version / --help 不需要显示环境，也不需要 GStreamer */
     for (int i = 1; i < argc; i++) {
         if (g_strcmp0(argv[i], "--version") == 0) {
-            g_print("SCMusic %s\n", SCM_VERSION);
+            g_print("DBMusic %s\n", SCM_VERSION);
             return 0;
         }
         if (g_strcmp0(argv[i], "--help") == 0 || g_strcmp0(argv[i], "-h") == 0) {
-            GOptionContext *ctx = g_option_context_new(_("[文件…] - ScienceLinux 音频播放器"));
+            GOptionContext *ctx = g_option_context_new(_("[文件…] - DarkBlueLinux 音频播放器"));
             char *help;
             g_option_context_add_main_entries(ctx, entries, NULL);
             g_option_context_set_summary(ctx,
-                _("示例：scmusic --play-pause   scmusic --next   scmusic ~/Music/a.flac"));
+                _("示例：dbmusic --play-pause   dbmusic --next   dbmusic ~/Music/a.flac"));
             help = g_option_context_get_help(ctx, TRUE, NULL);
             g_print("%s", help);
             g_free(help);

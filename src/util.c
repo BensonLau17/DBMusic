@@ -1,5 +1,5 @@
-/* SCMusic - 公共工具：日志、路径、配置 */
-#include "scmusic.h"
+/* DBMusic - 公共工具：日志、路径、配置 */
+#include "dbmusic.h"
 
 #include <glib/gi18n.h>
 #include <stdio.h>
@@ -27,7 +27,7 @@ sc_log_init(gboolean debug)
         log_fp = fopen(path, "a");
         if (log_fp) {
             setvbuf(log_fp, NULL, _IOLBF, 0);
-            fprintf(log_fp, "\n==== SCMusic 启动 %s ====\n", g_date_time_format(g_date_time_new_now_local(), "%F %T"));
+            fprintf(log_fp, "\n==== DBMusic 启动 %s ====\n", g_date_time_format(g_date_time_new_now_local(), "%F %T"));
         }
         g_free(path);
     }
@@ -56,7 +56,7 @@ sc_log(const char *fmt, ...)
         fflush(log_fp);
     }
     if (log_debug)
-        g_printerr("[scmusic %s] %s\n", stamp, msg);
+        g_printerr("[dbmusic %s] %s\n", stamp, msg);
     g_free(stamp);
     g_free(msg);
 }
@@ -73,7 +73,7 @@ ensure_dir(const char *base, const char *sub)
 char *
 sc_config_dir(void)
 {
-    return ensure_dir(g_get_user_config_dir(), "scmusic");
+    return ensure_dir(g_get_user_config_dir(), "dbmusic");
 }
 
 char *
@@ -88,13 +88,13 @@ sc_config_file(void)
 char *
 sc_data_dir(void)
 {
-    return ensure_dir(g_get_user_data_dir(), "scmusic");
+    return ensure_dir(g_get_user_data_dir(), "dbmusic");
 }
 
 char *
 sc_cache_dir(void)
 {
-    return ensure_dir(g_get_user_cache_dir(), "scmusic");
+    return ensure_dir(g_get_user_cache_dir(), "dbmusic");
 }
 
 char *
@@ -110,7 +110,7 @@ char *
 sc_log_file(void)
 {
     char *dir = sc_cache_dir();
-    char *f = g_build_filename(dir, "scmusic.log", NULL);
+    char *f = g_build_filename(dir, "dbmusic.log", NULL);
     g_free(dir);
     return f;
 }

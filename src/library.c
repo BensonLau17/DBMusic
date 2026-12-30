@@ -1,5 +1,5 @@
-/* SCMusic - 本地媒体库（SQLite 索引） */
-#include "scmusic.h"
+/* DBMusic - 本地媒体库（SQLite 索引） */
+#include "dbmusic.h"
 
 #include <sqlite3.h>
 #include <gio/gio.h>

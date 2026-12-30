@@ -1,5 +1,5 @@
-/* SCMusic - 播放列表（内存队列 + M3U / PLS 导入导出） */
-#include "scmusic.h"
+/* DBMusic - 播放列表（内存队列 + M3U / PLS 导入导出） */
+#include "dbmusic.h"
 
 #include <stdio.h>
 #include <string.h>
