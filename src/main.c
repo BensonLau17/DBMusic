@@ -342,6 +342,13 @@ sc_app_add_files(ScApp *a, char **files, gboolean play_first)
                 while ((name = g_dir_read_name(gd))) {
                     char *full = g_build_filename(abs, name, NULL);
                     if (g_file_test(full, G_FILE_TEST_IS_REGULAR) && sc_is_audio_file(full)) {
+                        int dup_idx = sc_playlist_index_of(a->playlist, full);
+                        if (dup_idx >= 0) {
+                            if (first_new < 0)
+                                first_new = dup_idx;
+                            g_free(full);
+                            continue;
+                        }
                         ScTrack *t = sc_track_new();
                         ScTags tags;
                         sc_track_set_path(t, full);
@@ -400,9 +407,10 @@ sc_app_add_files(ScApp *a, char **files, gboolean play_first)
         char *msg = g_strdup_printf(_("已加入 %d 首"), added);
         sc_ui_set_status(a, msg);
         g_free(msg);
-        if (play_first && first_new >= 0)
-            load_track(a, first_new, TRUE);
     }
+    /* 已在播放列表里的曲目也要能直接播放（媒体库双击、--play-file、MPRIS OpenUri） */
+    if (play_first && first_new >= 0)
+        load_track(a, first_new, TRUE);
 }
 
 void
@@ -513,8 +521,8 @@ sc_app_open_uri(ScApp *a, const char *uri)
 void
 sc_app_quit(ScApp *a)
 {
-    save_state(a);
-    sc_player_stop(a->player);
+    /* 状态统一在 shutdown 里保存：此时播放器还在原位、能查询到当前位置。
+     * 若先 save_state 再 stop，on_shutdown 会再保存一次并把 last_position 写成 0。 */
     if (a->app)
         g_application_quit(a->app);
 }
@@ -526,22 +534,21 @@ save_state(ScApp *a)
     if (!a)
         return;
 
-    /* 保存播放列表与播放状态，供下次启动恢复 */
-    if (sc_playlist_size(a->playlist) > 0) {
-        char *dir = sc_data_dir();
-        char *pl = g_build_filename(dir, "playlist.m3u", NULL);
-        GError *err = NULL;
-        if (sc_playlist_save_m3u(a->playlist, pl, &err)) {
-            if (a->config) {
-                g_free(a->config->playlist_file);
-                a->config->playlist_file = g_strdup(pl);
-            }
-        } else {
-            g_clear_error(&err);
+    /* 保存播放列表与播放状态，供下次启动恢复。
+     * 空列表也要写回，否则清空播放列表后下次启动会恢复旧列表。 */
+    char *dir = sc_data_dir();
+    char *pl = g_build_filename(dir, "playlist.m3u", NULL);
+    GError *err = NULL;
+    if (sc_playlist_save_m3u(a->playlist, pl, &err)) {
+        if (a->config) {
+            g_free(a->config->playlist_file);
+            a->config->playlist_file = g_strdup(pl);
         }
-        g_free(dir);
-        g_free(pl);
+    } else {
+        g_clear_error(&err);
     }
+    g_free(dir);
+    g_free(pl);
     if (a->config) {
         ScTrack *cur = sc_player_current(a->player);
         g_free(a->config->last_track);
@@ -594,8 +601,16 @@ mpris_cmd(const char *cmd, const char *sarg, gint64 iarg, gpointer data)
     else if (g_strcmp0(cmd, "SetShuffle") == 0) {
         if (a->config) {
             a->config->shuffle = (g_strcmp0(sarg, "1") == 0);
-            if (a->config->shuffle)
+            if (a->config->shuffle) {
+                ScTrack *cur = sc_player_current(a->player);
+                int idx;
                 sc_playlist_shuffle(a->playlist);
+                /* 洗牌后重新定位当前曲目，否则 current_index 指向别的歌 */
+                idx = cur && cur->path
+                          ? sc_playlist_index_of(a->playlist, cur->path) : -1;
+                if (idx >= 0)
+                    a->current_index = idx;
+            }
             sc_ui_refresh_playlist(a);
             sc_config_save(a->config);
         }

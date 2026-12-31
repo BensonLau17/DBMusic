@@ -340,7 +340,9 @@ scan_dir_recursive(ScanCtx *ctx, const char *dir)
             continue;
         full = g_build_filename(dir, name, NULL);
         if (g_file_test(full, G_FILE_TEST_IS_DIR)) {
-            scan_dir_recursive(ctx, full);
+            /* 不跟随指向目录的符号链接：链接成环时会无限递归 */
+            if (!g_file_test(full, G_FILE_TEST_IS_SYMLINK))
+                scan_dir_recursive(ctx, full);
         } else if (sc_is_audio_file(full)) {
             GError *err = NULL;
             if (sc_library_add_file(ctx->lib, full, &err))

@@ -5,6 +5,7 @@
  */
 #include <string.h>
 #include <string>
+#include <exception>
 
 #include <taglib/fileref.h>
 #include <taglib/tag.h>
@@ -211,23 +212,34 @@ sc_tags_read(const char *path, ScTags *out)
     if (!path || !*path)
         return FALSE;
 
-    TagLib::FileRef ref(path, true, TagLib::AudioProperties::Average);
-    if (ref.isNull())
+    /* TagLib 可能抛异常；这里是 extern "C" 边界，异常逃出去会直接 terminate */
+    try {
+        TagLib::FileRef ref(path, true, TagLib::AudioProperties::Average);
+        if (ref.isNull())
+            return FALSE;
+
+        TagLib::Tag *tag = ref.tag();
+        if (tag) {
+            out->title    = dup_string(tag->title());
+            out->artist   = dup_string(tag->artist());
+            out->album    = dup_string(tag->album());
+            out->genre    = dup_string(tag->genre());
+            out->track_no = (int) tag->track();
+            out->year     = (int) tag->year();
+        }
+        if (ref.audioProperties())
+            out->duration_ms = (gint64) ref.audioProperties()->lengthInMilliseconds();
+
+        extract_cover(path, ref, out);
+    } catch (const std::exception &e) {
+        sc_log("读取标签失败 %s: %s", path, e.what());
+        sc_tags_clear(out);
         return FALSE;
-
-    TagLib::Tag *tag = ref.tag();
-    if (tag) {
-        out->title    = dup_string(tag->title());
-        out->artist   = dup_string(tag->artist());
-        out->album    = dup_string(tag->album());
-        out->genre    = dup_string(tag->genre());
-        out->track_no = (int) tag->track();
-        out->year     = (int) tag->year();
+    } catch (...) {
+        sc_log("读取标签失败 %s: 未知异常", path);
+        sc_tags_clear(out);
+        return FALSE;
     }
-    if (ref.audioProperties())
-        out->duration_ms = (gint64) ref.audioProperties()->lengthInMilliseconds();
-
-    extract_cover(path, ref, out);
     return TRUE;
 }
 

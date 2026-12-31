@@ -26,8 +26,13 @@ sc_log_init(gboolean debug)
         char *path = sc_log_file();
         log_fp = fopen(path, "a");
         if (log_fp) {
+            GDateTime *now = g_date_time_new_now_local();
+            char *started = now ? g_date_time_format(now, "%F %T") : NULL;
+            if (now)
+                g_date_time_unref(now);
             setvbuf(log_fp, NULL, _IOLBF, 0);
-            fprintf(log_fp, "\n==== DBMusic 启动 %s ====\n", g_date_time_format(g_date_time_new_now_local(), "%F %T"));
+            fprintf(log_fp, "\n==== DBMusic 启动 %s ====\n", started ? started : "?");
+            g_free(started);
         }
         g_free(path);
     }
@@ -50,7 +55,10 @@ sc_log(const char *fmt, ...)
     msg = g_strdup_vprintf(fmt, ap);
     va_end(ap);
 
-    stamp = g_date_time_format(g_date_time_new_now_local(), "%H:%M:%S");
+    GDateTime *now = g_date_time_new_now_local();
+    stamp = now ? g_date_time_format(now, "%H:%M:%S") : NULL;
+    if (now)
+        g_date_time_unref(now);
     if (log_fp) {
         fprintf(log_fp, "[%s] %s\n", stamp, msg);
         fflush(log_fp);

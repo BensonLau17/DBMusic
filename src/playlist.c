@@ -101,8 +101,9 @@ sc_playlist_move(ScPlaylist *pl, int from, int to)
         to = (int) pl->items->len - 1;
     if (from == to)
         return;
-    t = g_ptr_array_index(pl->items, from);
-    g_ptr_array_set_size(pl->items, pl->items->len - 1);
+    /* steal：取出元素但不放回数组的释放函数，否则缩小数组时释放的是末尾元素，
+     * 而 t 会被插入两次，释放播放列表时二次 free */
+    t = g_ptr_array_steal_index(pl->items, from);
     g_ptr_array_insert(pl->items, to, t);
 }
 

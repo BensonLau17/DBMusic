@@ -176,8 +176,6 @@ root_get_property(GDBusConnection *conn, const char *sender, const char *path,
                   const char *iface, const char *prop, GError **error,
                   gpointer user_data)
 {
-    ScMpris *m = user_data;
-
     if (g_strcmp0(prop, "CanQuit") == 0)
         return g_variant_new_boolean(TRUE);
     if (g_strcmp0(prop, "CanRaise") == 0)
@@ -305,11 +303,28 @@ player_set_property(GDBusConnection *conn, const char *sender, const char *path,
     }
     if (g_strcmp0(prop, "Shuffle") == 0) {
         gboolean s = g_variant_get_boolean(value);
+        if (m->shuffle != s) {
+            m->shuffle = s;
+            emit_properties_changed(m, MPRIS_IFACE_PLAYER,
+                                    (const char *[]){ "Shuffle", NULL });
+        }
         send_cmd(m, "SetShuffle", s ? "1" : "0", 0);
         return TRUE;
     }
     if (g_strcmp0(prop, "LoopStatus") == 0) {
         const char *ls = g_variant_get_string(value, NULL);
+        if (g_strcmp0(ls, "None") != 0 && g_strcmp0(ls, "Track") != 0 &&
+            g_strcmp0(ls, "Playlist") != 0) {
+            g_set_error(error, G_DBUS_ERROR, G_DBUS_ERROR_INVALID_ARGS,
+                        "无效的 LoopStatus: %s", ls);
+            return FALSE;
+        }
+        if (g_strcmp0(m->loop_status, ls) != 0) {
+            g_free(m->loop_status);
+            m->loop_status = g_strdup(ls);
+            emit_properties_changed(m, MPRIS_IFACE_PLAYER,
+                                    (const char *[]){ "LoopStatus", NULL });
+        }
         send_cmd(m, "SetLoopStatus", ls, 0);
         return TRUE;
     }

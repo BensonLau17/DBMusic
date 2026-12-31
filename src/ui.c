@@ -375,10 +375,24 @@ static void
 menu_clear_playlist(GtkWidget *w, gpointer data)
 {
     ScApp *a = data;
-    sc_playlist_clear(a->playlist);
-    a->current_index = -1;
-    sc_player_stop(a->player);
-    sc_ui_refresh_playlist(a);
+    GtkWidget *dlg;
+
+    if (sc_playlist_size(a->playlist) == 0)
+        return;
+    dlg = gtk_message_dialog_new(GTK_WINDOW(a->window),
+                                 GTK_DIALOG_MODAL | GTK_DIALOG_DESTROY_WITH_PARENT,
+                                 GTK_MESSAGE_QUESTION, GTK_BUTTONS_NONE,
+                                 _("清空播放列表？此操作无法撤销。"));
+    gtk_dialog_add_buttons(GTK_DIALOG(dlg), _("_取消"), GTK_RESPONSE_CANCEL,
+                           _("_清空"), GTK_RESPONSE_ACCEPT, NULL);
+    gtk_dialog_set_default_response(GTK_DIALOG(dlg), GTK_RESPONSE_CANCEL);
+    if (gtk_dialog_run(GTK_DIALOG(dlg)) == GTK_RESPONSE_ACCEPT) {
+        sc_playlist_clear(a->playlist);
+        a->current_index = -1;
+        sc_player_stop(a->player);
+        sc_ui_refresh_playlist(a);
+    }
+    gtk_widget_destroy(dlg);
 }
 
 static void
@@ -386,8 +400,16 @@ menu_toggle_shuffle(GtkCheckMenuItem *item, gpointer data)
 {
     ScApp *a = data;
     a->config->shuffle = gtk_check_menu_item_get_active(item);
-    if (a->config->shuffle)
+    if (a->config->shuffle) {
+        ScTrack *cur = sc_player_current(a->player);
+        int idx;
         sc_playlist_shuffle(a->playlist);
+        /* 洗牌后重新定位当前曲目，否则 current_index 指向别的歌 */
+        idx = cur && cur->path
+                  ? sc_playlist_index_of(a->playlist, cur->path) : -1;
+        if (idx >= 0)
+            a->current_index = idx;
+    }
     sc_ui_refresh_playlist(a);
     sc_config_save(a->config);
 }

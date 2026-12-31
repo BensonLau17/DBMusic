@@ -98,6 +98,9 @@ bus_cb(GstBus *bus, GstMessage *msg, gpointer data)
         sc_log("GStreamer 错误: %s (%s)", err ? err->message : "?", dbg ? dbg : "");
         p->playing = FALSE;
         stop_tick(p);
+        /* 复位管线，否则残留的错误状态会让之后的“播放”无效 */
+        if (p->playbin)
+            gst_element_set_state(p->playbin, GST_STATE_NULL);
         emit_state(p);
         if (p->on_err)
             p->on_err(p, err ? err->message : "未知错误", p->data);
